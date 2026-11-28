@@ -13,9 +13,9 @@
 
 예:
   # CPU 축소판: val 특징만으로 (품종당 절반은 평균점, 절반은 재료)
-  python -m src.rq1.sanity_mix --backbone dinov2 --proto-subset val --mix-subset val
+  python -m src.prototype.sanity_mix --backbone dinov2 --proto-subset val --mix-subset val
   # 학습셋 특징이 있으면
-  python -m src.rq1.sanity_mix --backbone dinov3 --l2
+  python -m src.prototype.sanity_mix --backbone dinov3 --l2
 """
 import argparse
 import time
@@ -24,7 +24,7 @@ import numpy as np
 
 from src.common.config import load_yaml, log_run
 from src.common.features_io import load_features
-from src.rq1.prototype_fcls import build_prototypes, fcls, l2norm
+from src.prototype.prototype_fcls import build_prototypes, fcls, l2norm
 
 
 def split_holdout(labels: np.ndarray, classes: list[str], holdout: float, rng) -> tuple[np.ndarray, np.ndarray]:

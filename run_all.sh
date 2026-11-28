@@ -26,7 +26,7 @@ python scripts/make_uf_features.py         # UF 평가 입력 (SIFT·변형 이�
 echo "═══ 3. 추정기 학습 ═══"
 python scripts/train_from_feature_zips.py  # 분류기 (딥 특징)
 python scripts/train_sift_npy.py           # 분류기 (SIFT)
-python -m src.rq1.prototype_fcls           # 프로토타입 분해 (학습 없음)
+python -m src.prototype.prototype_fcls           # 프로토타입 분해 (학습 없음)
 python scripts/deep_mix_train.py           # 섞기 학습
 python scripts/ablation_purebred.py        # 순종만 학습한 대조군
 

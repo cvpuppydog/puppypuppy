@@ -11,15 +11,10 @@
 data/
 outputs/
 
-# ── 사진 (원고·결과 그림은 예외) ──────────────────────────────
+# ── 사진 ─────────────────────────────────────────────────────
 *.jpg
 *.jpeg
 *.png
-!report/**/*.png
-!figures/**/*.png
-!figures/**/*.svg
-!report/**/*.jpg
-!report/**/*.jpeg
 
 # ── 재배포 금지: UF 사진·DNA·개체별 결과 ──────────────────────
 dna_UF*.csv
@@ -35,6 +30,10 @@ truth_UF*.csv
 **/*panel_predictions.csv
 **/final_test_predictions*.csv
 **/test_integration_status.csv
+
+# ── 다시 만들어지는 산출물 (최종본은 Drive) ──────────────────
+figures/
+report/
 
 # ── 작업 파일 ─────────────────────────────────────────────────
 __pycache__/

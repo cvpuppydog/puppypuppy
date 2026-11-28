@@ -280,7 +280,7 @@ def main():
     ap.add_argument("--preds", type=Path, required=True)
     ap.add_argument("--uf-dir", type=Path, required=True)
     a = ap.parse_args()
-    res, figs = ROOT / "results" / "prototype", ROOT / "figures" / "prototype"
+    res, figs = ROOT / "results" / "rq1" / "prototype", ROOT / "figures" / "prototype"
     figs.mkdir(parents=True, exist_ok=True)
 
     sep, sh = feature_checks(a)

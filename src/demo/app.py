@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from src.common.config import load_yaml
-from src.rq1.prototype_fcls import fcls
+from src.prototype.prototype_fcls import fcls
 
 TOP_K = 7          # 이름으로 보일 품종 수. 나머지는 '기타'로 묶어 8칸을 나눈다
 SLOTS = 8          # 증조부모 8칸 = 12.5% 단위

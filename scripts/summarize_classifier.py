@@ -11,7 +11,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results" / "classifier"
+RESULTS = ROOT / "results" / "rq1" / "classifier"
 
 
 def main() -> int:

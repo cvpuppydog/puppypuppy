@@ -1,7 +1,7 @@
 """FCLS가 알려진 혼합 비율을 되찾는지 확인 (모델 없이)."""
 import numpy as np
 
-from src.rq1.prototype_fcls import build_prototypes, fcls
+from src.prototype.prototype_fcls import build_prototypes, fcls
 
 
 def test_fcls_recovers_known_mixture():

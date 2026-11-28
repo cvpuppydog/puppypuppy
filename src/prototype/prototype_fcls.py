@@ -17,17 +17,17 @@
   - 임시 파일에 쓴 뒤 이름을 바꿔 저장한다. --skip-existing이면 pred 파일이 이미 있는 실행은 건너뛴다.
 
 예:
-  python -m src.rq1.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --skip-existing
-  python -m src.rq1.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --l2 --skip-existing
+  python -m src.prototype.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --skip-existing
+  python -m src.prototype.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --l2 --skip-existing
 
 형식 점검 (학습셋 특징이 없는 로컬에서 파이프라인이 끝까지 도는지만 볼 때)
-  python -m src.rq1.prototype_fcls --backbone clip --repeats 1 --split dev \
+  python -m src.prototype.prototype_fcls --backbone clip --repeats 1 --split dev \
       --eval-subset eval_uf_raw_limit5 --train-subset val_limit200
   --train-subset 이 train 이 아니면 실행 이름이 RQ1- 대신 CHECK- 로 시작하고 끝에 -tr_{subset} 이 붙는다.
   평균점이 일부 품종 · 적은 사진으로 만들어지므로 RQ1 결과가 아니다. 보고서에 쓰지 않는다.
 
 순종 보조 평가 (--eval-kind purebred): 순종 사진을 순종으로 답하는지 본다. 믹스견 평가와 따로 보고한다.
-  python -m src.rq1.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --eval-kind purebred --skip-existing
+  python -m src.prototype.prototype_fcls --backbone dinov3 --repeats 1 2 3 --split dev --eval-kind purebred --skip-existing
   - 평가 대상: {backbone}/val 특징 가운데 val_split_seed1.csv(scripts/make_val_split.py)의 dev 행. test 행은 쓰지 않는다.
   - 사진 한 장을 개 한 마리로 본다 (개 단위 평균 없음).
   - 평균점은 믹스견 평가와 똑같이 train 에서만 만든다. val 사진이 평균점 재료에 하나라도 있으면 멈춘다.

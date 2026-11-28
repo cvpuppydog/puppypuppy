@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import provisional_score_uf as Psc  # noqa: E402
 from compare_rq1_dev import Scorer  # noqa: E402
 from src.common.features_io import load_features  # noqa: E402
-from src.rq1.prototype_fcls import build_prototypes, fcls  # noqa: E402
+from src.prototype.prototype_fcls import build_prototypes, fcls  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 POOLS, SOLVERS = ["cls", "mean", "cat"], ["A_lr", "B_fcls", "C_mix"]
@@ -176,7 +176,7 @@ def main():
                     help="공식 UF 특징 루트 ({추출기}/eval_uf_panels)")
     ap.add_argument("--dna", type=Path, default=None, help="Top-1 정답용 dna_UF.csv (기본: uf-dir 안)")
     ap.add_argument("--a-impl", choices=["sklearn", "torch"], default="sklearn")
-    ap.add_argument("--out-csv", type=Path, default=ROOT / "results" / "prototype" / "improve_dev.csv")
+    ap.add_argument("--out-csv", type=Path, default=ROOT / "results" / "rq1" / "prototype" / "improve_dev.csv")
     args = ap.parse_args()
     print(f"장치: {DEVICE}, 분류기 구현: {args.a_impl}", flush=True)
 

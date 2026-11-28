@@ -30,7 +30,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.common.features_io import load_features, tmp_path  # noqa: E402
-from src.rq1.prototype_fcls import build_prototypes, fcls  # noqa: E402
+from src.prototype.prototype_fcls import build_prototypes, fcls  # noqa: E402
 
 LEVELS = [0.5, 0.75, 0.9, 0.95, 1.0]
 

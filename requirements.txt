@@ -11,6 +11,7 @@ pillow
 
 # 딥 특징 (CLIP / DINOv2 / DINOv3)
 torch>=2.0
+torchvision            # D 의 RQ2 변형 처리
 transformers>=4.56      # DINOv3 지원 버전
 
 # SIFT (C)

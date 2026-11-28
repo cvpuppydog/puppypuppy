@@ -27,7 +27,7 @@ B = Path(__file__).resolve().parents[1]
 
 MODULES = ["src/__init__.py", "src/demo/__init__.py", "src/demo/app.py",
            "src/common/__init__.py", "src/common/config.py", "src/common/features_io.py",
-           "src/rq1/__init__.py", "src/rq1/prototype_fcls.py",
+           "src/prototype/__init__.py", "src/prototype/prototype_fcls.py",
            "src/features/__init__.py", "src/features/backbones.py",
            "configs/backbones.yaml"]
 
