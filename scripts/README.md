@@ -1,6 +1,6 @@
 # `scripts/` 안내
 
-이 폴더의 파일 48개를 파이프라인 단계순으로 적었다.
+이 폴더의 파일 49개를 파이프라인 단계순으로 적었다.
 **본문의 경로 표기는 저장소 루트 기준이다** (`configs/...` = `../configs/...`). `run_all.sh` 가
 1~6단계를 이 순서대로 부른다. **보조**로 표시한 것은 `run_all.sh` 에 없고
 분석·점검용으로 따로 돌린다.
@@ -71,17 +71,30 @@
 
 | 스크립트 | 담당 | 하는 일 | 주요 출력 |
 |---|:--:|---|---|
-| `prepare_d_inputs.py` | D | 비공개 Drive 내보내기 준비 | `d_input/` |
+| `prepare_d_inputs.py` | D | RQ2 입력 묶음 준비 | `d_input/` |
 | `run_d_experiment.py` | D | 조건별 변형 이미지 생성 + 특징 추출 + 예측 | `pred_dev_{bb}_{cond}_seed{n}.csv` |
 | `validate_condition_matrix.py` | D | 추출기 × 조건 × 시드 행렬이 다 찼는지 검사 | `condition_matrix_validation_dev.csv` |
 | `summarize_extra_drop.py` | D | 조건별 추가 하락 상세·요약표 | `*_extra_drop_summary_dev.csv` |
 | `apply_classifier_rq2.py` | A | A 분류기를 변형 특징에 적용해 Top-1 채점 | 조건별 점수 |
 | `final_rq2.py` | B | RQ2 최종 채점 (dev 확인 → hold 1회) | `final_test_summary_integrated.csv` |
+| `build_canonical_dev_outputs.py` | D | 흩어진 조건별 dev 집계를 정본 두 개로 통합 | `results/rq2/dev/scores_dev.csv`, `extra_drop_dev.csv` |
 | `build_breed_group_aggregation.js` | D | 품종 묶음 집계 (**Node 필요**: `node scripts/...`) | `outputs/` 아래 |
 
-조건은 `configs/conditions.yaml`. 원본, 얼굴 칸, 전신 칸, 배경,
-블러(Gaussian σ = 1, 3, 6, 12), 흑백. 흑백은 SIFT 에서 원본과 같아지므로
-SIFT 조건에서 뺀다.
+**최종 해석 조건은 8개다** — `original · gray · blur_01 · blur_03 ·
+blur_06 · blur_12 · panel_face · panel_body`. 정의는
+`configs/conditions.yaml` 에 있다.
+
+- 블러는 사진 크기에 비례한다. `σ = max(0.5, 비율 × min(높이, 너비))`,
+  비율은 0.01 / 0.03 / 0.06 / 0.12
+- `panel_face` / `panel_body` 는 SAM 3 로 만든 영역 마스크다 (이름은 초기
+  버전에서 이어진 것)
+- 흑백은 SIFT 에도 적용한다. 다만 SIFT 는 전달된 자산 범위상 패널 두 조건이
+  없어 **6개 조건**이고, 나머지 추출기는 8개다
+- 조건마다 짝 대조군(`control_*`)이 있고 `extra_drop` 계산에 쓰인다
+- 변형 이미지는 PNG 로 저장해 재저장 손실을 없앤다
+
+**원고 수치의 근거는 `results/rq2/hold/`** (`scores_hold.csv`,
+`extra_drop_hold.csv`)다. `results/rq2/dev/` 는 설정 고정 전 조건 비교용이다.
 
 ## 6단계 — 표와 그림
 
@@ -92,8 +105,8 @@ SIFT 조건에서 뺀다.
 | `report_figures.py` | B | 보고서 그림 4장 (집계값만 쓴다) | `report/figures/` |
 | `plot_results.py` | B | FCLS dev 결과 그림 | `figures/prototype/` |
 
-그림은 저장소에 커밋하지 않는다 (`.gitignore`). 최종본은 Drive
-`99_REPORT_PRESENTATION` 에 있다.
+그림은 저장소에 커밋하지 않는다 (`.gitignore`). 위 스크립트를 돌리면 커밋된
+집계 CSV 로부터 로컬에 다시 만들어진다.
 
 ---
 
@@ -172,7 +185,7 @@ SIFT 조건에서 뺀다.
 
 | 파일 | 왜 남겨 뒀나 |
 |---|---|
-| `report_figures.py` | 원고의 그림 1~5 를 만든 코드다. 그림과 원고는 Drive 에 있지만, **그 그림이 어떤 집계값에서 어떻게 나왔는지는 이 파일에만 있다.** 지우면 그림의 출처가 사라진다 |
+| `report_figures.py` | 원고의 그림 1~5 를 만든 코드다. **그 그림이 어떤 집계값에서 어떻게 나왔는지는 이 파일에만 있다.** 데이터 없이 바로 돌아간다 |
 | `plot_results.py` | 위와 같다. FCLS dev 그림의 생성 코드 |
 | `export_portable_weights.py` | `models/classifier/*.npz` 12개를 만든 코드다 (joblib → npz). 저장소에 있는 가중치의 출처 |
 | `build_d_notebook.py` | `notebooks/D_colab_run.ipynb` 를 생성한 코드. 노트북이 손으로 쓴 게 아니라는 근거 |
@@ -185,7 +198,7 @@ SIFT 조건에서 뺀다.
 | `parent_projection.py` | 믹스견 특징이 두 부모 평균점 사이 어디에 있는지 본 탐색 분석 |
 
 판정에 쓴 기준은 셋이다. **`run_all.sh` 에 있는가 · 다른 코드가 import 하는가 ·
-저장소에 커밋된 결과를 만들거나 읽는가.** 48개 중 셋 다 해당하지 않는 파일은
+저장소에 커밋된 결과를 만들거나 읽는가.** 49개 중 셋 다 해당하지 않는 파일은
 없었다.
 
 > **하위 폴더로 나누지 않는 이유.** B 패키지 코드가 `Path(__file__).parents[1]`
