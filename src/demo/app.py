@@ -4,7 +4,7 @@
 설정은 하나만 쓴다: dinov2 · CLS (dev 20마리로 고른 데모용 선택).
 
   A: A 담당이 넘긴 선형 분류기 가중치(seed 1~3). 특징을 L2 정규화 → softmax → seed 평균. 온도 보정 전.
-  B: scripts/build_demo_assets.py 가 만든 평균점(r1~r3) + FCLS → 반복 평균.
+  B: demo/build_demo_assets.py 가 만든 평균점(r1~r3) + FCLS → 반복 평균.
   C: C 담당이 넘긴 섞기 학습 체크포인트(seed 1~3). 원본 특징(L2 없음)을 (x - mu) / sd → Linear → softmax → seed 평균.
      C 의 dev 예측 CSV 와 개 단위 최대 차이 7e-7, 1위 일치 20/20 으로 확인함 (2026-11-25).
   판단 보류: B의 재구성 오차가 dev 분위수(기본 q95)보다 크면 세 가계도를 모두 비우고 참고 표만 보인다.
@@ -395,7 +395,7 @@ def build_ui(demo: Demo, deco: list[str] | None = None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--assets", required=True, help="scripts/build_demo_assets.py 출력 npz")
+    ap.add_argument("--assets", required=True, help="demo/build_demo_assets.py 출력 npz")
     ap.add_argument("--a-weights", required=True, help="A가 넘긴 *_linear_weights.npz 가 있는 폴더")
     ap.add_argument("--c-weights", default=None, help="C가 넘긴 RQ1-*-mix-v2-s*-lr3e-3.pt 가 있는 폴더 (없으면 A · B만)")
     ap.add_argument("--device", default="cpu")
