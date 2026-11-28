@@ -15,9 +15,9 @@ prototype_fcls.py 와 같은 함수(build_prototypes, fcls)와 같은 시드(see
 판단 보류 기준값은 평가셋 split == dev 행만으로 정한다. hold 행은 읽은 뒤 바로 버리고 숫자에 쓰지 않는다.
 
 예 (B/ 안에서)
-  python scripts/build_demo_assets.py --features-root ../outputs/features_drive --out ../outputs/demo/demo_dinov2.npz
+  python demo/build_demo_assets.py --features-root ../outputs/features_drive --out ../outputs/demo/demo_dinov2.npz
 형식 점검 (로컬에 학습셋 샤드가 없을 때. 결과는 데모 화면에 '점검용'으로 표시된다)
-  python scripts/build_demo_assets.py --features-root ../outputs/features --train-subset train_parents_n100 \
+  python demo/build_demo_assets.py --features-root ../outputs/features --train-subset train_parents_n100 \
       --eval-subset eval_uf_parents --out ../outputs/demo/CHECK_demo_dinov2.npz
 """
 import argparse
