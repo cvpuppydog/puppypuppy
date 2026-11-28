@@ -30,10 +30,10 @@ cp configs/paths.example.yaml configs/paths.yaml   # 데이터 경로를 적는�
 |---|---|
 | `configs/` | 품종 매핑, 127클래스 목록, 백본·조건 설정, 전처리 규격 |
 | `src/` | 공용 라이브러리 (`common` 설정·입출력, `features` 추출, `prototype` 프로토타입 분해, `demo`) |
-| `scripts/` | 실행 스크립트 48개. 전체 목록은 [`SCRIPTS.md`](SCRIPTS.md) |
+| `scripts/` | 실행 스크립트 48개. 파일별 설명은 [`scripts/README.md`](scripts/README.md) |
 | `models/` | 학습된 선형 가중치. `classifier/` 12개(`.npz`), `mixing/` 12개(`.pt`) |
 | `results/` | 집계 결과. `rq1/{classifier,prototype,mixing}/`, `rq2/`, `logs/` |
-| `notebooks/` | Colab 노트북 4개 (A·B·C·D). 스크립트를 부르기만 한다 |
+| `notebooks/` | Colab 노트북 `{A,B,C,D}_colab_run.ipynb`. 스크립트를 부르기만 한다 |
 | `tests/` | 단위 테스트 (`python -m pytest tests/`) |
 | `demo/` | Gradio 데모 빌드 |
 
