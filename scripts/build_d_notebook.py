@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "outputs" / "D_RQ2_Colab.ipynb"
+OUT = ROOT / "outputs" / "D_colab_run.ipynb"
 
 
 def md(text):
@@ -709,7 +709,7 @@ cells.append(md(r'''## 실행할 때 생기는 파일
 nb = {
     "cells": cells,
     "metadata": {
-        "colab": {"name": "D_RQ2_Colab.ipynb", "provenance": [], "toc_visible": True},
+        "colab": {"name": "D_colab_run.ipynb", "provenance": [], "toc_visible": True},
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python", "version": "3.12"},
     },

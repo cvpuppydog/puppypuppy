@@ -1,7 +1,7 @@
 """
 DINOv3 control-only rerun for the D RQ2 experiment.
 
-Run this as the last code cell of D_RQ2_Colab.ipynb, after the notebook has
+Run this as the last code cell of D_colab_run.ipynb, after the notebook has
 loaded `meta`, `dna`, `groups`, `MASK_ROOT`, `OUTPUT_ROOT`, and the helper
 functions/classes from cells 3, 6, 12, 15, 16, and 17.
 
@@ -393,7 +393,7 @@ def run_dinov3_control_scoring_rerun(manifest):
 
 if __name__ == "__main__":
     raise RuntimeError(
-        "이 파일은 D_RQ2_Colab.ipynb의 마지막 셀에서 %run으로 실행하세요. "
+        "이 파일은 D_colab_run.ipynb의 마지막 셀에서 %run으로 실행하세요. "
         "노트북 전역(meta, MASK_ROOT, DINOv3 extractor, A classifier)이 필요합니다."
     )
 
