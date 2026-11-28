@@ -399,7 +399,7 @@ if __name__ == "__main__":
 
 
 # In Colab, run:
-#   %run /content/drive/MyDrive/.../DINOv3_control_rerun.py
+#   %run scripts/DINOv3_control_rerun.py
 # Then call:
 #   _manifest = build_control_manifest_rerun()
 #   _status = run_dinov3_control_scoring_rerun(_manifest)

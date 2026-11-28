@@ -4,17 +4,17 @@
 import os
 
 # ── 작업 폴더 (모든 산출물이 여기에 저장된다) ──────────────────────────
-WORK = os.environ.get("C_WORK", "/content/drive/MyDrive/C_work")
+WORK = os.environ.get("C_WORK", os.path.join("outputs", "c_work"))
 
 # ── 입력 데이터 ────────────────────────────────────────────────────
 # Tsinghua Dogs 이미지 루트: <IMAGE_ROOT>/<품종 폴더>/*.jpg
-IMAGE_ROOT = os.environ.get("C_IMAGES", "/content/low-resolution")
+IMAGE_ROOT = os.environ.get("C_IMAGES", os.path.join("data", "tsinghua", "low-resolution"))
 # Tsinghua Dogs 어노테이션 루트 (XML)
-ANN_ROOT = os.environ.get("C_ANN", "/content/ann")
+ANN_ROOT = os.environ.get("C_ANN", os.path.join("data", "tsinghua", "Low-Annotations"))
 # train.lst / validation.lst 가 있는 폴더
-LST_DIR = os.environ.get("C_LST", "/content/ann/TrainAndValList")
+LST_DIR = os.environ.get("C_LST", os.path.join("data", "tsinghua", "TrainValSplit"))
 # UF 평가셋 루트: <EVALSET>/raw/UF/panels/*.jpg, <EVALSET>/eval_index_UF_panels.csv
-EVALSET = os.environ.get("C_EVALSET", "/content/evalset")
+EVALSET = os.environ.get("C_EVALSET", os.path.join("data", "evalset"))
 
 # ── 학습 설정 (논문 보고 수치와 동일) ───────────────────────────────
 N_CLASSES = 127

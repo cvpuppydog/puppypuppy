@@ -97,7 +97,7 @@ import os, json, math, random, hashlib, warnings
 import numpy as np
 import pandas as pd
 
-PROJECT_ROOT = Path("/content/drive/MyDrive/mixdog_project")  #@param {type:"string"}
+PROJECT_ROOT = Path(os.environ.get("DOGMIX_PROJECT_ROOT", str(Path.cwd() / "data")))  #@param {type:"string"}
 IMAGE_ROOT = PROJECT_ROOT / "mixdog_images"
 MIX_META_PATH = PROJECT_ROOT / "mixdog_metadata.csv"
 DNA_PATH = PROJECT_ROOT / "dna_long.csv"

@@ -19,7 +19,7 @@
   python scripts/make_uf_eval_index.py --dir data/evalset_uf --panels data/uf_dogs/panels.csv --photos data/uf_dogs/panels
   # Colab: path ?욌?遺꾨쭔 Drive 寃쎈줈濡?諛붽퓭 ?ㅻⅨ ?뚯씪濡????(遺꾪븷? 媛숈? seed ??媛숇떎)
   python scripts/make_uf_eval_index.py --dir data/evalset_uf --panels data/uf_dogs/panels.csv --photos data/uf_dogs/panels \
-      --path-root "/content/drive/MyDrive/<怨듭쑀?대뜑 諛붾줈媛湲??대쫫>/evalset/raw/UF/panels" --name eval_index_UF_panels_colab.csv
+      --path-root "data/evalset/raw/UF/panels" --name eval_index_UF_panels_colab.csv
 """
 import argparse
 import csv
