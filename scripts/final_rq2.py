@@ -281,7 +281,7 @@ def main():
     ap.add_argument("--masks", type=Path, default=ROOT / "data" / "d_rq2" / "sam3_masks")
     ap.add_argument("--uf-dir", type=Path, default=ROOT / "data" / "evalset_uf")
     ap.add_argument("--a-weights", type=Path, default=ROOT / "models" / "classifier")
-    ap.add_argument("--sift-dir", type=Path, default=ROOT / "data" / "d_rq2" / "sift_v3")
+    ap.add_argument("--sift-dir", type=Path, default=ROOT / "models" / "sift_v3")
     ap.add_argument("--b-features", type=Path, default=ROOT / "outputs" / "features_drive")
     ap.add_argument("--out", type=Path, default=None, help="기본 results/rq2/{split}")
     ap.add_argument("--logs", type=Path, default=ROOT / "outputs" / "logs")
