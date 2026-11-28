@@ -33,7 +33,7 @@ cp configs/paths.example.yaml configs/paths.yaml   # 데이터 경로를 적는�
 | `src/` | 공용 라이브러리 (`common` 설정·입출력, `features` 추출, `prototype` 프로토타입 분해, `demo`) |
 | `scripts/` | 실행 스크립트 49개. 파일별 설명은 [`scripts/README.md`](scripts/README.md) |
 | `models/` | 학습된 선형 가중치. `classifier/` 12개(`.npz`), `mixing/` 12개(`.pt`), `sift_v3/` RQ2용 3개 + 코드북 |
-| `results/` | 집계 결과. `rq1/{classifier,prototype,mixing}/`, `rq2/{dev,hold}/`, `logs/` |
+| `results/` | 집계 결과. 파일별 설명은 [`results/README.md`](results/README.md) |
 | `notebooks/` | Colab 노트북 `{A,B,C,D}_colab_run.ipynb`. 스크립트를 부르기만 한다 |
 | `tests/` | 단위 테스트 (`python -m pytest tests/`) |
 | `demo/` | Gradio 데모 빌드 |
