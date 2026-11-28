@@ -1,9 +1,18 @@
-# 개인 환경용 예시. 실제 사진·DNA·Drive 경로는 커밋하지 않는다.
-project_root: /content/drive/MyDrive/your_private_project
-input_root: ${project_root}/d_input
-output_root: ${input_root}/D_outputs
-classifier_root: ${input_root}/A_checkpoints
-metadata: ${input_root}/mixdog_metadata.csv
-dna_long: ${input_root}/dna_long.csv
-breed_map: ${input_root}/breed_map.csv
-feature_cache: ${output_root}/feature_cache
+# 제출용 상대 경로 예시. 실제 사진·DNA·개체별 결과는 커밋하지 않는다.
+tsinghua:
+  image_root: data/tsinghua/low-resolution
+  annotation_root: data/tsinghua/Low-Annotations
+  train_list: data/tsinghua/TrainValSplit/train.lst
+  val_list: data/tsinghua/TrainValSplit/validation.lst
+
+evalset:
+  index_csv: data/eval_index_UF_panels.csv
+
+outputs:
+  features_root: outputs/features
+  preds_root: outputs/preds
+  logs_root: outputs/logs
+
+classes:
+  exclude: [chinese_rural_dog, dhole, African_hunting_dog]
+  exclude_dingo: false
