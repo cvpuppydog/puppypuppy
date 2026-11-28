@@ -16,8 +16,23 @@ Python 3.10 이상. Colab 과 로컬(VS Code) 모두에서 돌아간다.
 
 ```bash
 pip install -r requirements.txt
-cp configs/paths.example.yaml configs/paths.yaml   # 데이터 경로를 적는다
 ```
+
+경로 설정은 이미 들어 있다. `configs/paths.yaml` 과 `scripts/config.py` 모두
+**저장소 루트 기준 상대 경로**를 쓰므로, 데이터를 `data/` 아래에 넣으면
+그대로 동작한다. 데이터를 다른 곳에 두었다면 `configs/paths.yaml` 을 고치거나
+(C 스크립트는) 환경변수로 덮는다.
+
+```bash
+export C_WORK=outputs/c_work        # C 작업 폴더 (기본값)
+export C_IMAGES=data/tsinghua/low-resolution
+export C_ANN=data/tsinghua/Low-Annotations
+export C_LST=data/tsinghua/TrainValSplit
+export C_EVALSET=data/evalset
+```
+
+실행 중 만들어지는 것은 전부 `outputs/` 아래로 간다 (`features/`, `preds/`,
+`logs/`, `c_work/`, `demo/`). `.gitignore` 가 막고 있어 커밋되지 않는다.
 
 딥 특징 추출은 GPU 가 있으면 빠르지만 없어도 된다. 공개 체크포인트
 (`openai/clip-vit-base-patch16`, `facebook/dinov2-base`,

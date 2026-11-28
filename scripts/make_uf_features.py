@@ -59,15 +59,15 @@ print("SIFT:", np.concatenate(feats).shape)
 
 # ---------- 2) PNG zip + manifest ----------
 def make_zip(name, rows_list):
-    out = f"/content/_fix/{name}"
+    out = os.path.join("outputs", "_fix", name)
     shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
     for r in rows_list:
         img = r.pop("_img")
         cv2.imwrite(f"{out}/{r['path']}", img)
     man = pd.DataFrame([{k: v for k, v in r.items()} for r in rows_list])
     man.to_csv(f"{out}/manifest.csv", index=False)
-    shutil.make_archive(f"/content/_fix/{name}", "zip", out)
-    shutil.copy(f"/content/_fix/{name}.zip", f"{DRV}/{name}.zip")
+    shutil.make_archive(os.path.join("outputs", "_fix", name), "zip", out)
+    shutil.copy(os.path.join("outputs", "_fix", name + ".zip"), f"{DRV}/{name}.zip")
     return man
 
 def base_row(r, cond, sigma, path_src):

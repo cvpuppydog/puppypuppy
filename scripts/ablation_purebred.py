@@ -32,9 +32,9 @@ def get_X(ext):
     if ext == "sift":
         X = np.load(f"{DRV}/sift_all_v3.npy").astype(np.float32)
         return X[tr], X[dsel]
-    FE = f"/content/{ext}_feat/{ext}"
+    FE = os.path.join("outputs", f"{ext}_feat", ext)
     if not os.path.exists(FE):
-        os.system(f'unzip -q "{DRV}/{ext}.zip" -d /content/{ext}_feat')
+        os.system(f'unzip -q "{DRV}/{ext}.zip" -d outputs/{ext}_feat')
     emb = {}
     for sp in ["train", "val"]:
         for s in sorted(glob.glob(f"{FE}/{sp}/shard_*.npz")):

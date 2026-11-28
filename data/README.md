@@ -11,7 +11,7 @@
 3. `dna_UF.csv`와 `breed_map.csv`를 이용해 평가 정답을 확정한다.
 4. `eval_index_UF_panels.csv`에 평가 이미지의 상대 경로, 개체 ID, split, panel 정보를 만든다.
 5. `truth_UF.csv`와 Top-1 정답표를 만든다.
-6. 특징 추출 결과는 `outputs/features/`, 예측 결과는 `outputs/preds/`, 실행 로그는 `outputs/logs/`에 저장한다.
+6. 특징 추출 결과는 `outputs/features/`, 예측 결과는 `outputs/preds/`, 실행 로그는 `outputs/logs/`, C 파트 작업 파일은 `outputs/c_work/`에 저장한다. `outputs/`는 `.gitignore`가 막고 있어 커밋되지 않는다.
 
 ## 공개 범위
 

@@ -49,9 +49,9 @@ def load_features(ext, df):
         return (lambda m: X[m.values if hasattr(m, "values") else m]), U, uf_idx
 
     # 딥 특징: B 가 제공한 샤드 (image_id + cls)
-    fe = f"/content/{ext}_feat/{ext}"
+    fe = os.path.join("outputs", f"{ext}_feat", ext)
     if not os.path.exists(fe):
-        os.system(f'unzip -q "{WORK}/{ext}.zip" -d /content/{ext}_feat')
+        os.system(f'unzip -q "{WORK}/{ext}.zip" -d outputs/{ext}_feat')
     emb = {}
     for sp in ["train", "val", "eval_uf_panels"]:
         for s in sorted(glob.glob(f"{fe}/{sp}/shard_*.npz")):
