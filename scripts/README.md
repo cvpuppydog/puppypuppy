@@ -92,6 +92,9 @@ blur_06 · blur_12 · panel_face · panel_body`. 정의는
   없어 **6개 조건**이고, 나머지 추출기는 8개다
 - 조건마다 짝 대조군(`control_*`)이 있고 `extra_drop` 계산에 쓰인다
 - 변형 이미지는 PNG 로 저장해 재저장 손실을 없앤다
+- **결과 파일에는 해석 대상보다 많은 조건이 들어 있다.** 대조군과 초기 탐색
+  조건(`area_background`, `blurdog_*`)이 함께 저장되어 `scores_hold.csv`
+  기준으로 13개가 보인다. 해석은 위 8개로 한정한다
 
 **원고 수치의 근거는 `results/rq2/hold/`** (`scores_hold.csv`,
 `extra_drop_hold.csv`)다. `results/rq2/dev/` 는 설정 고정 전 조건 비교용이다.

@@ -176,6 +176,14 @@ original · gray · blur_01 · blur_03 · blur_06 · blur_12 · panel_face · pa
 
 조건 정의는 `configs/conditions.yaml` 에 있다.
 
+> **결과 파일에는 해석 대상보다 많은 조건이 들어 있다.** 계산에 쓰인 짝
+> 대조군(`control_*`)과 초기 탐색 조건(`area_background`, `blurdog_*`)이
+> 함께 저장되어 있고, `scores_hold.csv` 기준으로 13개가 보인다.
+> **해석은 위 8개로 한정한다** (`results/rq2/dev/DEV_RESULT_STATUS.md` 에
+> 고정 선언). SIFT 는 패널 자산이 없어 6개이며, `scores_dev.csv` 의 `scope`
+> 열에 `base_conditions_without_panels` 로 표시된다. `source` 열은 각 수치가
+> 어느 산출물에서 왔는지 가리킨다.
+
 > **`results/rq2/hold/` 가 원고 수치의 근거다.** `scores_hold.csv`,
 > `extra_drop_hold.csv` 두 파일이다. `results/rq2/dev/` 는 설정을 고정하기 전
 > 조건 비교에 쓴 것이고, 나머지 `results/rq2/*.csv` 는 그 과정의 중간 집계다.
