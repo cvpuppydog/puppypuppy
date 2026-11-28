@@ -1,5 +1,5 @@
 {
-  "output_root": "/content/drive/MyDrive/D_outputs_dev/gpu_run_20261125/dinov3_control_rerun",
+  "output_root": "results/rq2/dinov3_control_rerun",
   "manifest_rows": 300,
   "detail_rows": 900,
   "condition_summary_rows": 405,
@@ -30,7 +30,8 @@
   "control_rows": 140,
   "panel_face_rows": 20,
   "panel_body_rows": 20,
-  "extra_drop_graph": "/content/drive/MyDrive/D_outputs_dev/gpu_run_20261125/dinov3_control_rerun/dinov3_extra_drop_by_condition.png",
+  "extra_drop_graph": null,
+  "public_note": "The original run outputs and graph are not included in the public repository.",
   "background_only": false,
   "optional_selection_experiment": false
 }
