@@ -187,7 +187,7 @@ python -m pytest tests/ -q
 
 사진 한 장을 올리면 품종 혼합 비율을 추정해 보여 주는 Gradio 데모다.
 
-**▶ <!-- TODO: Hugging Face Space 주소를 여기에 --> **
+**▶ <https://huggingface.co/spaces/alsrudee/cvpuppy>** (Hugging Face Spaces, ZeroGPU)
 
 DINOv2 특징에 A 분류기와 C 섞기 학습 헤드를 얹어 돌린다. 확신이 낮으면
 비율을 내지 않고 판단 보류로 표시한다. UF 사진과 DNA 결과는 데모에
