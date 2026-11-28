@@ -1,0 +1,48 @@
+{
+  "source": "validated_gpu_artifact_bundle",
+  "final_conditions": [
+    "original",
+    "gray",
+    "blur_01",
+    "blur_03",
+    "blur_06",
+    "blur_12",
+    "panel_face",
+    "panel_body"
+  ],
+  "forbidden_condition_rows": [],
+  "scores_rows": 270,
+  "extra_drop_rows": 360,
+  "scores_extractors": [
+    "clip",
+    "dinov2",
+    "dinov3",
+    "sift"
+  ],
+  "extra_drop_extractors": [
+    "clip",
+    "dinov2",
+    "dinov3",
+    "sift"
+  ],
+  "scores_seed_values": [
+    1,
+    2,
+    3
+  ],
+  "extra_drop_seed_values": [
+    1,
+    2,
+    3
+  ],
+  "mask_files": 20,
+  "dev_images": 20,
+  "transformed_images": 300,
+  "mask_expected": 20,
+  "mask_status_checked": true,
+  "dev_images_expected": 20,
+  "transformed_images_expected": 300,
+  "fresh_local_deep_rerun": false,
+  "provenance_note": "Tables are curated from the validated GPU artifact bundle; the local CPU model-loading attempt was not used as a result source.",
+  "pass": true
+}

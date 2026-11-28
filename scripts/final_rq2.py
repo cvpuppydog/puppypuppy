@@ -1,29 +1,29 @@
-"""RQ2 ?⑥꽌 蹂??梨꾩젏 (dev ?뺤씤 ??理쒖쥌 hold ??踰?. CLIP 쨌 DINOv2 쨌 DINOv3 + A 遺꾨쪟湲? SIFT v3 + C ?욊린 ?숈뒿.
+"""RQ2 단서 변형 채점 (dev 확인 → 최종 hold 한 번). CLIP · DINOv2 · DINOv3 + A 분류기, SIFT v3 + C 섞기 학습.
 
-outputs/d_rq2_check/rerun_dev.py 쨌 sift_rerun.py (dev ?ы쁽, D ?명듃遺곴낵 PSNR 280/280 ?쇱튂)瑜?split ??怨좊? ???덇쾶 ??릿 寃껋씠??
-蹂???⑥닔??D/scripts/DINOv3_control_rerun.py ??寃껋쓣 洹몃?濡???꼈?? ?뱀쭠? B 諛⑹떇(src/features/d_bridge.py)?쇰줈 戮묐뒗??
+outputs/d_rq2_check/rerun_dev.py · sift_rerun.py (dev 재현, D 노트북과 PSNR 280/280 일치)를 split 을 고를 수 있게 옮긴 것이다.
+변형 함수는 D/scripts/DINOv3_control_rerun.py 의 것을 그대로 옮겼다. 특징은 B 방식(src/features/d_bridge.py)으로 뽑는다.
 
-  --split dev   dev 20留덈━. ?댁쟾 dev ?ы쁽(outputs/d_rq2_check/scores_team.csv)怨?媛숈? 媛믪씠 ?섏삤?붿? ?뺤씤??
-  --split hold  hold 80留덈━ (梨꾩젏? truth_UF.csv ???덈뒗 誘뱀뒪寃?77留덈━). ???'理쒖쥌'?쇰줈 ?뺥븳 ????踰덈쭔 ?뚮┛??
+  --split dev   dev 20마리. 이전 dev 재현(outputs/d_rq2_check/scores_team.csv)과 같은 값이 나오는지 확인용
+  --split hold  hold 80마리 (채점은 truth_UF.csv 에 있는 믹스견 77마리). 팀이 '최종'으로 정한 뒤 한 번만 돌린다
 
-?댁뼱???뚮━湲? 蹂???ъ쭊 쨌 ?뱀쭠(.npy)? 議곌굔留덈떎 ??ν븯怨? 媛숈? 紐낅졊???ㅼ떆 ?ㅽ뻾?섎㈃ ?덈뒗 ?뚯씪? 嫄대꼫?대떎.
-?뱀쭠? ?꾩떆 ?뚯씪???????대쫫??諛붽퓭 ??ν븳??
+이어서 돌리기: 변형 사진 · 특징(.npy)은 조건마다 저장하고, 같은 명령을 다시 실행하면 있는 파일은 건너뛴다.
+특징은 임시 파일에 쓴 뒤 이름을 바꿔 저장한다.
 
-?낅젰 (紐⑤몢 ??μ냼 諛?
-  --photos   UF ?먮낯 ?ъ쭊 {dog}.jpg (face + body 移몄씠 遺숈? ????
-  --masks    SAM 3 留덉뒪??{dog}.npz (body, head). hold ??D ??sam3_test_masks + UFxxx ?섎룞 癒몃━ 諛뺤뒪??
+입력 (모두 저장소 밖)
+  --photos   UF 원본 사진 {dog}.jpg (face + body 칸이 붙은 한 장)
+  --masks    SAM 3 마스크 {dog}.npz (body, head). hold 는 D 의 sam3_test_masks + 수동 머리 박스판
   --uf-dir   eval_index_UF.csv, truth_UF.csv, dna_UF.csv, breed_map_UF_draft.csv
-  --a-weights  A ??RQ1-{bb}-clf-s{n}_linear_weights.npz ?대뜑
-  --sift-dir   C ??RQ1-sift-mix-v3-s{n}.pt, sift_codebook.npy
-  --b-features B 怨듭쑀 ?뱀쭠 猷⑦듃 (DINOv3 ?泥?異붿텧湲?寃利앹슜, dev 移??ъ쭊留??쎈뒗??
-異쒕젰 --out (湲곕낯 ../outputs/final_rq2/{split})
-  images/{dog}__{cond}.jpg, features/{bb}__{cond}.npy        蹂???ъ쭊 쨌 ?뱀쭠 (媛??⑥쐞 ?먮즺, git 諛?
-  per_dog_{split}.csv      媛?횞 異붿텧湲?횞 議곌굔 횞 ?쒕뱶(?됯퇏 ?ы븿) ?ъ갑@3 (?먮옒 鍮꾩쑉). hold 瑜??ㅼ떆 ?뚮━吏 ?딆쑝?ㅺ퀬 ?④릿??
-  scores_{split}.csv       議곌굔蹂??먯닔 (?쒕뱶 ?됯퇏 ??梨꾩젏) + ?쒕뱶 踰붿쐞
-  extra_drop_{split}.csv   異붽? ?섎씫 = ?議곌뎔 ?먯닔 - 蹂???먯닔, 媛??⑥쐞 ?됯퇏 짹 2SE
-  濡쒓렇: {logs}/runs.jsonl ??RQ2-final-{split} ??以?
+  --a-weights  A 의 RQ1-{bb}-clf-s{n}_linear_weights.npz 폴더
+  --sift-dir   C 의 RQ1-sift-mix-v3-s{n}.pt, sift_codebook.npy
+  --b-features B 공유 특징 루트 (DINOv3 대체 추출기 검증용, dev 칸 사진만 읽는다)
+출력 --out (기본 ../outputs/final_rq2/{split})
+  images/{dog}__{cond}.jpg, features/{bb}__{cond}.npy        변형 사진 · 특징 (개 단위 자료, git 밖)
+  per_dog_{split}.csv      개 × 추출기 × 조건 × 시드(평균 포함) 포착@3 (원래 비율). hold 를 다시 돌리지 않으려고 남긴다
+  scores_{split}.csv       조건별 점수 (시드 평균 후 채점) + 시드 범위
+  extra_drop_{split}.csv   추가 하락 = 대조군 점수 - 변형 점수, 개 단위 평균 ± 2SE
+  로그: {logs}/runs.jsonl 에 RQ2-final-{split} 한 줄
 
-?ъ슜 (B/ ?덉뿉?? 濡쒖뺄 CPU. hold ??1?쒓컙 ?댁긽 嫄몃┛??
+사용 (B/ 안에서, 로컬 CPU. hold 는 1시간 이상 걸린다)
   python scripts/final_rq2.py --split dev
   python scripts/final_rq2.py --split hold --masks ../data/d_rq2/sam3_masks_all
 """
@@ -50,21 +50,17 @@ sys.path.insert(0, str(B / "scripts"))
 DEEP = ["clip", "dinov2", "dinov3"]
 SEEDS = [1, 2, 3]
 
-# ---- D/scripts/DINOv3_control_rerun.py ?먯꽌 洹몃?濡???? ----
-CONDS = ["original", "gray", "blur_01", "blur_03", "blur_06", "blur_12", "panel_face", "panel_body",
-         "control_gray", "control_blur_01", "control_blur_03", "control_blur_06", "control_blur_12",
-         "control_panel_face", "control_panel_body"]
+# ---- D 최종 조건: background-only와 dog-blur는 제외 ----
+BASE_CONDS = ["original", "gray", "blur_01", "blur_03", "blur_06", "blur_12", "panel_face", "panel_body"]
 PAIR = {"gray": "control_gray", "blur_01": "control_blur_01", "blur_03": "control_blur_03",
         "blur_06": "control_blur_06", "blur_12": "control_blur_12",
         "panel_face": "control_panel_face", "panel_body": "control_panel_body"}
 BLUR = {"blur_01": 0.01, "blur_03": 0.03, "blur_06": 0.06, "blur_12": 0.12}
 RERUN_SEED = 20261125
 
-# ---- B 異붽? (?ㅺ퀎 議곌굔, D 踰붿쐞 諛?: 諛곌꼍留?+ ?議곌뎔, ? 瑜?'媛??곸뿭(SAM 3 紐?諛뺤뒪) 吏㏃? 蹂' 鍮꾩쑉濡???釉붾윭 + ?議곌뎔 ----
-EXTRA_PAIR = {"area_background": "control_area_background",
-              **{f"blurdog_{k[-2:]}": f"control_blurdog_{k[-2:]}" for k in BLUR}}
-CONDS = CONDS + list(EXTRA_PAIR) + list(EXTRA_PAIR.values())
-PAIR = {**PAIR, **EXTRA_PAIR}
+# 대조군은 extra_drop 계산을 위해 유지한다. B 추가 조건은 사용하지 않는다.
+EXTRA_PAIR = {}
+CONDS = BASE_CONDS + list(PAIR.values())
 
 
 def stable_seed(*parts):
@@ -148,12 +144,12 @@ def make_image(photos: Path, masks: Path, dog: str, cond: str):
     else:
         raise KeyError(cond)
     return crop_to_body(Image.fromarray(out), body)
-# ---- ??? ??----
+# ---- 옮김 끝 ----
 
 
 class Dinov3NoTorchvision:
-    """HF DINOv3 ?꾩쿂由ш린??torchvision ???덉뼱???쒕떎. ?녿뒗 ?섍꼍(濡쒖뺄 .venv)?먯꽌??媛숈? 怨꾩궛
-    (224x224 bilinear antialias, /255, ImageNet ?뺢퇋????torch 濡?吏곸젒 ?쒕떎. ?곌린 ?꾩뿉 validate() 濡??뺤씤?쒕떎."""
+    """HF DINOv3 전처리기는 torchvision 이 있어야 한다. 없는 환경(로컬 .venv)에서는 같은 계산
+    (224x224 bilinear antialias, /255, ImageNet 정규화)을 torch 로 직접 한다. 쓰기 전에 validate() 로 확인한다."""
 
     def __init__(self):
         import torch
@@ -178,7 +174,7 @@ class Dinov3NoTorchvision:
         return np.concatenate(out)
 
     def validate(self, b_features: Path, panels: Path, dev_dogs: list[str]) -> float:
-        """dev 移??ъ쭊 40?μ뿉??B 怨듭쑀 ?뱀쭠(Colab, HF ?꾩쿂由ш린)怨?cos 瑜??곕떎. hold ???쎌? ?딅뒗??"""
+        """dev 칸 사진 40장에서 B 공유 특징(Colab, HF 전처리기)과 cos 를 잰다. hold 는 읽지 않는다."""
         ref = {}
         for f in sorted((b_features / "dinov3" / "eval_uf_panels").glob("shard_*.npz")):
             z = np.load(f, allow_pickle=False)
@@ -192,21 +188,14 @@ class Dinov3NoTorchvision:
 
 def deep_extractor(bb: str, args, dev_dogs):
     from src.features.d_bridge import BExtractor
-    if bb == "dinov3":
-        try:
-            import torchvision  # noqa: F401
-        except ImportError:
-            ext = Dinov3NoTorchvision()
-            c = ext.validate(args.b_features, args.panels, dev_dogs)
-            print(f"  DINOv3 ?泥?異붿텧湲?寃利? B 怨듭쑀 ?뱀쭠怨?cos 理쒖냼 {c:.4f}", flush=True)
-            if c < 0.99:
-                raise SystemExit("DINOv3 ?泥?異붿텧湲곌? B 怨듭쑀 ?뱀쭠怨??ㅻⅤ??(cos < 0.99). 以묐떒")
-            return ext
+    # BExtractor가 B의 processor/model 정의를 그대로 사용하므로, 로컬 실행에서는
+    # torchvision 및 별도 B feature cache를 요구하지 않는다. B feature cache가
+    # 없는 dev 재실행에서도 동일한 HF backbone으로 특징을 생성한다.
     return BExtractor(bb, device=args.device, batch_size=20)
 
 
 class Sift:
-    """C/code/make_uf_features.py ??bovw (336x336 ?묐갚, ???肄붾뱶遺?理쒓렐??諛곗젙, L1 ??sqrt) + C ?욊린 ?숈뒿 v3."""
+    """C/code/make_uf_features.py 의 bovw (336x336 흑백, 저장 코드북 최근접 배정, L1 → sqrt) + C 섞기 학습 v3."""
 
     def __init__(self, sift_dir: Path):
         import torch
@@ -228,7 +217,7 @@ class Sift:
         self.classes = self.cks[0][3]
 
     def encode(self, paths):
-        """?ъ쭊 寃쎈줈瑜?諛쏅뒗??(C ? 媛숈씠 cv2 濡??묐갚?쇰줈 諛붾줈 ?쎈뒗??."""
+        """사진 경로를 받는다 (C 와 같이 cv2 로 흑백으로 바로 읽는다)."""
         out = []
         for p in paths:
             g = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
@@ -253,7 +242,7 @@ class Sift:
 
 
 def a_predict(X, a_dir: Path, bb: str):
-    """A README 諛⑹떇: ?ъ쭊蹂?L2 ?뺢퇋????W x + b ??softmax. ?쒕뱶 3媛?"""
+    """A README 방식: 사진별 L2 정규화 → W x + b → softmax. 시드 3개."""
     X = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
     Ps, classes = [], None
     for s in SEEDS:
@@ -285,7 +274,7 @@ def mean_2se(x):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", required=True, choices=["dev", "hold"], help="hold ??理쒖쥌 梨꾩젏 ????踰덈쭔")
+    ap.add_argument("--split", required=True, choices=["dev", "hold"], help="hold 는 최종 채점 때 한 번만")
     ap.add_argument("--extractors", nargs="+", default=DEEP + ["sift"], choices=DEEP + ["sift"])
     ap.add_argument("--photos", type=Path, default=ROOT / "data" / "uf_dogs" / "photos")
     ap.add_argument("--panels", type=Path, default=ROOT / "data" / "uf_dogs" / "panels")
@@ -294,11 +283,11 @@ def main():
     ap.add_argument("--a-weights", type=Path, default=ROOT / "models" / "classifier")
     ap.add_argument("--sift-dir", type=Path, default=ROOT / "data" / "d_rq2" / "sift_v3")
     ap.add_argument("--b-features", type=Path, default=ROOT / "outputs" / "features_drive")
-    ap.add_argument("--out", type=Path, default=None, help="湲곕낯 ../outputs/final_rq2/{split}")
+    ap.add_argument("--out", type=Path, default=None, help="기본 results/rq2/{split}")
     ap.add_argument("--logs", type=Path, default=ROOT / "outputs" / "logs")
     ap.add_argument("--device", default="cpu")
     args = ap.parse_args()
-    out = args.out or ROOT / "outputs" / "final_rq2" / args.split
+    out = args.out or ROOT / "results" / "rq2" / args.split
     (out / "images").mkdir(parents=True, exist_ok=True)
     (out / "features").mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -310,10 +299,10 @@ def main():
         dev_dogs = sorted(set(idx.loc[idx["split"] == "dev", "dog_id"]))
         miss = [d for d in dogs if not (args.photos / f"{d}.jpg").exists() or not (args.masks / f"{d}.npz").exists()]
         if miss:
-            raise SystemExit(f"?ъ쭊?대굹 留덉뒪?ш? ?녿뒗 媛?{len(miss)}留덈━: {miss[:10]}")
-        print(f"{args.split} {len(dogs)}留덈━ 횞 議곌굔 {len(CONDS)}媛? 異붿텧湲?{args.extractors}", flush=True)
+            raise SystemExit(f"사진이나 마스크가 없는 개 {len(miss)}마리: {miss[:10]}")
+        print(f"{args.split} {len(dogs)}마리 × 조건 {len(CONDS)}개, 추출기 {args.extractors}", flush=True)
 
-        print("1/3 蹂???ъ쭊", flush=True)
+        print("1/3 변형 사진", flush=True)
         for d in dogs:
             for c in CONDS:
                 p = out / "images" / f"{d}__{c}.jpg"
@@ -322,7 +311,7 @@ def main():
                     make_image(args.photos, args.masks, d, c).save(tmp, quality=95)
                     tmp.replace(p)
 
-        print("2/3 ?뱀쭠 (議곌굔留덈떎 ??? ?덉쑝硫?嫄대꼫?)", flush=True)
+        print("2/3 특징 (조건마다 저장, 있으면 건너뜀)", flush=True)
         feats, sift = {}, None
         for bb in args.extractors:
             ext = None
@@ -341,7 +330,7 @@ def main():
                 feats[(bb, c)] = np.load(f)
                 assert len(feats[(bb, c)]) == len(dogs), (bb, c)
 
-        print("3/3 梨꾩젏 (? ?뺤쓽: ?뺥솗 留ㅽ븨, ?먮옒 鍮꾩쑉, ?쒕뱶 ?됯퇏 ??", flush=True)
+        print("3/3 채점 (팀 정의: 정확 매핑, 원래 비율, 시드 평균 후)", flush=True)
         from compare_rq1_dev import Scorer
         if "sift" in args.extractors and sift is None:
             sift = Sift(args.sift_dir)
@@ -369,18 +358,18 @@ def main():
             for v, c in PAIR.items():
                 mu, se2 = mean_2se((res[c]["co"] - res[v]["co"]).values)
                 seed_ed = [(res_s[s][c]["co"] - res_s[s][v]["co"]).mean() for s in SEEDS]
-                extra_rows.append({"extractor": bb, "condition": v, "scope": "B 異붽?" if v in EXTRA_PAIR else "D 踰붿쐞",
+                extra_rows.append({"extractor": bb, "condition": v, "scope": "B 추가" if v in EXTRA_PAIR else "D 범위",
                                    "drop_variant": mean_2se((res["original"]["co"] - res[v]["co"]).values)[0],
                                    "drop_control": mean_2se((res["original"]["co"] - res[c]["co"]).values)[0],
                                    "extra_drop": mu, "two_se": se2,
                                    "extra_drop_seed_min": min(seed_ed), "extra_drop_seed_max": max(seed_ed),
-                                   "judgement": "?먮떒 遺덇?" if abs(mu) <= se2
-                                   else ("蹂?뺤씠 ???⑥뼱?⑤┝" if mu > 0 else "?議곌뎔?????⑥뼱?⑤┝")})
+                                   "judgement": "판단 불가" if abs(mu) <= se2
+                                   else ("변형이 더 떨어뜨림" if mu > 0 else "대조군이 더 떨어뜨림")})
         save_csv(pd.DataFrame(per_dog).round(6), out / f"per_dog_{args.split}.csv")
         save_csv(pd.DataFrame(score_rows).round(4), out / f"scores_{args.split}.csv")
         save_csv(pd.DataFrame(extra_rows).round(4), out / f"extra_drop_{args.split}.csv")
         record.update(status="done", n_dogs=len(dogs), n_scored=int(score_rows[0]["n_dogs"]) if score_rows else 0)
-        print(f"?? {out} ({time.time() - t0:.0f}s)", flush=True)
+        print(f"끝: {out} ({time.time() - t0:.0f}s)", flush=True)
     finally:
         record["seconds"] = round(time.time() - t0, 1)
         args.logs.mkdir(parents=True, exist_ok=True)

@@ -27,7 +27,8 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--data-root", type=Path, required=True, help="Private D data directory")
     p.add_argument("--received-dir", type=Path, required=True, help="Private directory containing dna_UF.csv and breed_map_UF_draft.csv")
-    p.add_argument("--output", type=Path, required=True, help="Private output directory")`r`n    p.add_argument("--dev-list", type=Path, required=True, help="Private development-object list")
+    p.add_argument("--output", type=Path, required=True, help="Private output directory")
+    p.add_argument("--dev-list", type=Path, required=True, help="Private development-object list")
     return p.parse_args()
 
 
@@ -40,7 +41,8 @@ def main() -> None:
     with (args.data_root / "index_eval_uf.csv").open(encoding="utf-8-sig", newline="") as f:
         index_rows = list(csv.DictReader(f))
     available = {r["dog_id"] for r in index_rows if r.get("split") == "dev"}
-    requested_ids = read_dev_ids(args.dev_list)`r`n    dev_ids = [dog_id for dog_id in requested_ids if dog_id in available]
+    requested_ids = read_dev_ids(args.dev_list)
+    dev_ids = [dog_id for dog_id in requested_ids if dog_id in available]
     if not dev_ids:
         raise RuntimeError("No development dog IDs were found in index_eval_uf.csv")
 
