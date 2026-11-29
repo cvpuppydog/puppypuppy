@@ -340,9 +340,6 @@ RQ2 의 영역 마스크에는 SAM 3 (Carion 외, 2025) (`facebookresearch/sam3`
   *ICLR 2026*, pp. 138846–138923. arXiv:2511.16719,
   doi:10.48550/arXiv.2511.16719
 
-> 학회 논문집(PMLR · OpenReview · ICLR)은 DOI 를 발급하지 않아 arXiv 가 발급한
-> DataCite DOI 를 적었다. Lowe (2004) 만 출판사 DOI 가 있다.
-
 
 ## 8. 라이선스
 
