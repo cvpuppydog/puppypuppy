@@ -9,16 +9,16 @@
 ```
 results/
 ├── rq1/
-│   ├── classifier/    A — 순종 분류기            8개
-│   ├── prototype/     B — 프로토타입 분해(FCLS)  26개
-│   └── mixing/        C — 합성 혼합 학습          2개
-├── rq2/               D — 단서 변형              19개 + dev/ + hold/
+│   ├── classifier/    순종 분류기            8개
+│   ├── prototype/     프로토타입 분해(FCLS)  26개
+│   └── mixing/        합성 혼합 학습          2개
+├── rq2/               단서 변형              19개 + dev/ + hold/
 └── logs/              실험 기록                   1개
 ```
 
 ---
 
-## rq1/classifier — A
+## rq1/classifier 
 
 | 파일 | 내용 |
 |---|---|
@@ -31,7 +31,7 @@ results/
 | `hold_top1_seed_ensemble_summary.csv` | **최종 1회 평가** 결과 |
 | `HOLD_EVALUATED_ONCE.json` | 최종 평가 실행 기록. 한 번만 돌렸다는 증거 |
 
-## rq1/prototype — B
+## rq1/prototype 
 
 **정본**은 아래 넷이다.
 
@@ -60,7 +60,7 @@ results/
 > `scripts/summarize_prototype.py` 와 `scripts/plot_results.py` 가 읽는다.
 > 지우면 두 스크립트가 동작하지 않는다.
 
-## rq1/mixing — C
+## rq1/mixing 
 
 | 파일 | 내용 |
 |---|---|
@@ -70,7 +70,7 @@ results/
 개체별 예측(`pred_eval_uf-*`)과 개체별 점수(`perdog_*`)는 개 ID 가 붙어 있어
 저장소에 두지 않는다.
 
-## rq2 — D
+## rq2 
 
 **원고 수치의 근거는 `hold/` 다.**
 
