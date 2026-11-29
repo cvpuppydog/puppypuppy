@@ -4,6 +4,11 @@
 #
 # 데이터 경로는 configs/paths.yaml 과 각 스크립트의 인자로 지정한다.
 # 단계별로 나눠 돌리려면 필요한 줄만 복사해 쓰면 된다.
+#
+# 주의: 이 파일은 단계 순서 안내용이다. 아래 33개 중 14개는 필수 인자를
+# 요구하므로 (예: build_top1_truth.py --dna --breed-map --split --classes
+# --output) 그대로 통째로 돌리면 1단계에서 멈춘다. 각 스크립트의 인자는
+# `python scripts/<이름>.py --help` 로 확인한다.
 set -euo pipefail
 
 echo "═══ 1. 데이터 준비 ═══"

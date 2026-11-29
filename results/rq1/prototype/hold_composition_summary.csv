@@ -1,0 +1,13 @@
+﻿split,metric,value
+dev,n_dogs,20.0
+dev,mean_coverage,0.5665
+dev,mean_unreported,0.1824
+dev,mean_outside_training,0.2512
+dev,mean_unreported_or_outside,0.4335
+dev,bully_dogs_exact,9.0
+test,n_dogs,77.0
+test,mean_coverage,0.5691
+test,mean_unreported,0.1645
+test,mean_outside_training,0.2664
+test,mean_unreported_or_outside,0.4309
+test,bully_dogs_exact,15.0

@@ -10,7 +10,7 @@
 results/
 ├── rq1/
 │   ├── classifier/    순종 분류기            8개
-│   ├── prototype/     프로토타입 분해(FCLS)  26개
+│   ├── prototype/     프로토타입 분해(FCLS)  27개
 │   └── mixing/        합성 혼합 학습          2개
 ├── rq2/               단서 변형              19개 + dev/ + hold/
 └── logs/              실험 기록                   1개
@@ -44,6 +44,8 @@ results/
 
 그 외는 기준선·진단·중간 집계다.
 
+- 평가셋 구성 — `hold_composition_summary.csv` (dev·test 혈통 구성 집계:
+  평균 커버리지, DNA 미보고·학습 품종 밖 비율, 불리 계열 개체 수)
 - 기준선 — `dev_human_baseline.csv`, `hold_human_baseline.csv` (사람 설문),
   `dev_purebred_vs_mixed_top1.csv`, `purebred_top1_same_set.csv`
 - 진단 — `feature_separability.csv`, `feature_eval_shift.csv`,
@@ -95,9 +97,12 @@ original · gray · blur_01 · blur_03 · blur_06 · blur_12 · panel_face · pa
 저장되어 `scores_hold.csv` 기준으로 13개가 보인다. **해석은 8개로 한정한다**
 (`dev/DEV_RESULT_STATUS.md` 에 고정 선언).
 
-SIFT 는 패널 자산이 없어 6개 조건이며, `dev/scores_dev.csv` 의 `scope` 열에
-`base_conditions_without_panels` 로 표시된다. `source` 열은 각 수치가 어느
-산출물에서 왔는지 가리킨다.
+SIFT 의 조건 수는 단계마다 다르다. dev 에서는 패널 자산이 없어 6개이며
+`dev/scores_dev.csv` 의 `scope` 열에 `base_conditions_without_panels` 로
+표시된다. 최종 test 에서는 `scripts/final_rq2.py` 가 `models/sift_v3/` 의
+코드북으로 패널 이미지에서 BoVW 를 직접 뽑아 **8개 조건을 모두 돌렸고**,
+`hold/extra_drop_hold.csv` 에 추출기 4개 × 변형 7개 = 28행이 다 있다.
+`source` 열은 각 수치가 어느 산출물에서 왔는지 가리킨다.
 
 ### rq2 루트 19개
 

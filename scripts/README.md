@@ -1,6 +1,6 @@
 # `scripts/` 안내
 
-이 폴더의 파일 49개를 파이프라인 단계순으로 적었다.
+이 폴더의 파일 50개를 파이프라인 단계순으로 적었다.
 **본문의 경로 표기는 저장소 루트 기준이다** (`configs/...` = `../configs/...`). `run_all.sh` 가
 1~6단계를 이 순서대로 부른다. **보조**로 표시한 것은 `run_all.sh` 에 없고
 분석·점검용으로 따로 돌린다.
@@ -110,13 +110,13 @@ blur_06 · blur_12 · panel_face · panel_body`. 정의는
 
 ---
 
-## 보조 — `run_all.sh` 에 없는 것 (14개)
+## 보조 — `run_all.sh` 에 없는 것 (15개)
 
 ### 설정
 
 | 스크립트 | 하는 일 |
 |---|---|
-| `config.py | 스크립트의 경로와 하이퍼파라미터. 환경변수 `C_WORK`, `C_IMAGES`, `C_ANN`, `C_LST`, `C_EVALSET` 로 덮어쓴다 |
+| `config.py` | 스크립트의 경로와 하이퍼파라미터. 환경변수 `C_WORK`, `C_IMAGES`, `C_ANN`, `C_LST`, `C_EVALSET` 로 덮어쓴다 |
 
 ### 진단·해석 (결과 판정에는 쓰지 않는다)
 
@@ -124,6 +124,7 @@ blur_06 · blur_12 · panel_face · panel_body`. 정의는
 |---|---|
 | `feature_diagnostics.py` | SIFT 가 왜 낮은지, 예측이 어디로 쏠리는지, 어떤 개가 어려운지 |
 | `failure_stage_dev.py` | dev 예측이 어느 단계에서 실패하는지 |
+| `hold_composition_summary.py` | dev·test 평가셋의 혈통 구성 집계. 예측을 다시 돌리지 않고 정답 파일만 읽는다. 출력 `results/rq1/prototype/hold_composition_summary.csv` |
 | `count_sift_keypoints.py` | 사진당 SIFT 키포인트 수 (Tsinghua 크롭 vs UF 패널) |
 | `combo_analysis_dev.py` | 결합 모델 검토. **연구 질문 판정에 쓰지 않는다** |
 | `parent_projection.py` | 믹스견 특징이 두 부모 평균점 선분 어디에 놓이는지 2D 그림 |
@@ -198,7 +199,7 @@ blur_06 · blur_12 · panel_face · panel_body`. 정의는
 | `parent_projection.py` | 믹스견 특징이 두 부모 평균점 사이 어디에 있는지 본 탐색 분석 |
 
 판정에 쓴 기준은 셋이다. **`run_all.sh` 에 있는가 · 다른 코드가 import 하는가 ·
-저장소에 커밋된 결과를 만들거나 읽는가.** 49개 중 셋 다 해당하지 않는 파일은
+저장소에 커밋된 결과를 만들거나 읽는가.** 50개 중 셋 다 해당하지 않는 파일은
 없었다.
 
 > **하위 폴더로 나누지 않는 이유.** B 패키지 코드가 `Path(__file__).parents[1]`

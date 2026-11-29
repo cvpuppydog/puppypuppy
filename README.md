@@ -46,7 +46,7 @@ export C_EVALSET=data/evalset
 | `configs/` | 품종 매핑, 127클래스 목록, 백본·조건 설정, 전처리 규격 |
 | `data/` | **빈 placeholder CSV.** 코드가 참조하는 경로와 파일명만 보여 준다 → [`data/README.md`](data/README.md) |
 | `src/` | 공용 라이브러리 (`common` 설정·입출력, `features` 추출, `prototype` 프로토타입 분해, `demo`) |
-| `scripts/` | 실행 스크립트 49개. 파일별 설명은 [`scripts/README.md`](scripts/README.md) |
+| `scripts/` | 실행 스크립트 50개. 파일별 설명은 [`scripts/README.md`](scripts/README.md) |
 | `models/` | 학습된 선형 가중치. `classifier/` 12개(`.npz`), `mixing/` 12개(`.pt`), `sift_v3/` RQ2용 3개 + 코드북 |
 | `results/` | 집계 결과. 파일별 설명은 [`results/README.md`](results/README.md) |
 | `notebooks/` | Colab 노트북 `{A,B,C,D}_colab_run.ipynb`. 스크립트를 부르기만 한다 |
@@ -181,9 +181,12 @@ original · gray · blur_01 · blur_03 · blur_06 · blur_12 · panel_face · pa
   고정 σ 값이 아니라서 사진 크기가 달라도 흐림 정도가 같다
 - **`panel_face` / `panel_body` 는 SAM 3 로 만든 영역 마스크**를 적용한 것이다.
   이름은 초기 버전에서 이어진 것이고, 실제로는 분할 마스크 기반이다
-- **흑백(`gray`)은 SIFT 에도 적용한다.** 다만 SIFT 는 전달된 자산 범위상
-  패널 두 조건이 없어 **6개 조건**이고, 나머지 추출기는 8개다.
-  `scores_dev.csv` 의 `scope` 와 `source` 열에 표시해 두었다
+- **흑백(`gray`)은 SIFT 에도 적용한다.** 단 SIFT 의 조건 수는 단계마다 다르다.
+  dev 에서는 전달된 패널 자산이 없어 **6개 조건**이고
+  (`scores_dev.csv` 의 `scope` = `base_conditions_without_panels`),
+  최종 test 에서는 `scripts/final_rq2.py` 가 `models/sift_v3/` 의 코드북으로
+  패널 이미지에서 직접 BoVW 를 뽑아 **8개 조건을 모두 돌렸다**.
+  그래서 `results/rq2/hold/` 는 추출기 4개 × 변형 7개 = 28개 비교가 다 채워져 있다
 - 조건마다 **짝 대조군**(`control_*`)이 있다. 변형 때문에 떨어진 것인지
   단순히 이미지가 바뀌어서 떨어진 것인지 가르기 위한 비교군이고,
   `extra_drop` 계산에 쓰인다
@@ -195,9 +198,10 @@ original · gray · blur_01 · blur_03 · blur_06 · blur_12 · panel_face · pa
 > 대조군(`control_*`)과 초기 탐색 조건(`area_background`, `blurdog_*`)이
 > 함께 저장되어 있고, `scores_hold.csv` 기준으로 13개가 보인다.
 > **해석은 위 8개로 한정한다** (`results/rq2/dev/DEV_RESULT_STATUS.md` 에
-> 고정 선언). SIFT 는 패널 자산이 없어 6개이며, `scores_dev.csv` 의 `scope`
-> 열에 `base_conditions_without_panels` 로 표시된다. `source` 열은 각 수치가
-> 어느 산출물에서 왔는지 가리킨다.
+> 고정 선언). SIFT 는 **dev 에서만** 6개이며, `scores_dev.csv` 의 `scope`
+> 열에 `base_conditions_without_panels` 로 표시된다. 최종 test
+> (`results/rq2/hold/`)에서는 SIFT 도 8개 조건을 모두 돌렸다. `source` 열은
+> 각 수치가 어느 산출물에서 왔는지 가리킨다.
 
 > **`results/rq2/hold/` 가 원고 수치의 근거다.** `scores_hold.csv`,
 > `extra_drop_hold.csv` 두 파일이다. `results/rq2/dev/` 는 설정을 고정하기 전
