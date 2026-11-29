@@ -320,8 +320,28 @@ Hugging Face Hub 에서 받는다. 미세조정 없이 특징 추출에만 쓴�
 | DINOv3 ViT-B/16 | `facebook/dinov3-vitb16-pretrain-lvd1689m` | 768 | Siméoni 외 (2025) |
 | SIFT BoVW | 사전학습 없음. 코드북을 직접 학습 | 512 | Lowe (2004) |
 
-RQ2 의 영역 마스크에는 SAM 3 (`facebookresearch/sam3`) 을 쓴다.
-`scripts/build_d_notebook.py` 가 만드는 Colab 노트북이 설치한다.
+RQ2 의 영역 마스크에는 SAM 3 (Carion 외, 2025) (`facebookresearch/sam3`) 을
+쓴다. `scripts/build_d_notebook.py` 가 만드는 Colab 노트북이 설치한다.
+
+#### 참고문헌
+
+- **Radford 외 (2021)** — Learning Transferable Visual Models From Natural
+  Language Supervision. *ICML 2021*, PMLR 139:8748–8763.
+  arXiv:2103.00020, doi:10.48550/arXiv.2103.00020
+- **Oquab 외 (2024)** — DINOv2: Learning Robust Visual Features without
+  Supervision. *TMLR*, 2024. arXiv:2304.07193,
+  doi:10.48550/arXiv.2304.07193
+- **Siméoni 외 (2025)** — DINOv3. arXiv:2508.10104, 2025.
+  doi:10.48550/arXiv.2508.10104. *NeurIPS 2026* 채택
+- **Lowe (2004)** — Distinctive Image Features from Scale-Invariant Keypoints.
+  *International Journal of Computer Vision*, 60(2):91–110, 2004.
+  doi:10.1023/B:VISI.0000029664.99615.94
+- **Carion 외 (2025)** — SAM 3: Segment Anything with Concepts.
+  *ICLR 2026*, pp. 138846–138923. arXiv:2511.16719,
+  doi:10.48550/arXiv.2511.16719
+
+> 학회 논문집(PMLR · OpenReview · ICLR)은 DOI 를 발급하지 않아 arXiv 가 발급한
+> DataCite DOI 를 적었다. Lowe (2004) 만 출판사 DOI 가 있다.
 
 
 ## 8. 라이선스
